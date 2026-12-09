@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home | Kade’s Creations</title>
+  <meta name="description" content="Kade’s Creations — Custom Apparel. Creative Branding. Meaningful Design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <a href="#main" class="btn skip-link">Skip to content</a>
+  <header class="header">
+    <div class="container header__inner"><a class="header__logo" href="#/index">Kade’s Creations</a>
+      <nav class="nav" aria-label="Main"><a class="nav__link nav__link--active" href="#/index"
+          aria-current="page">Home</a><a class="nav__link" href="#/shop">Shop Apparel</a><a class="nav__link"
+          href="#/custom-apparel">Custom Apparel</a><a class="nav__link" href="#/logo-branding">Logo & Branding</a><a
+          class="nav__link" href="#/about">About</a><a class="nav__link" href="#/contact">Contact</a></nav>
+      <a class="btn btn--accent btn--small header__cta" href="#/logo-branding" data-scroll="inquiry">Start a Project</a>
+      <button class="header__icon-btn" data-open-cart aria-label="Open cart"><svg width="22" height="22"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0" />
+        </svg><span class="header__badge" id="cart-count">0</span></button>
+      <button class="header__icon-btn header__menu-btn" data-menu aria-label="Open menu"><svg width="24" height="24"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menu"><button
+      class="header__icon-btn mobile-menu__close" data-menu aria-label="Close menu"><svg width="24" height="24"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 5l14 14M19 5 5 19" />
+      </svg></button>
+    <div class="mobile-menu__links"><a class="mobile-menu__link" href="#/index">Home</a><a class="mobile-menu__link"
+        href="#/shop">Shop Apparel</a><a class="mobile-menu__link" href="#/custom-apparel">Custom Apparel</a><a
+        class="mobile-menu__link" href="#/logo-branding">Logo & Branding</a><a class="mobile-menu__link"
+        href="#/about">About</a><a class="mobile-menu__link" href="#/contact">Contact</a></div><a
+      class="btn btn--accent" href="#/logo-branding" data-scroll="inquiry">Start a Project</a>
+  </div>
+  <main id="main" tabindex="-1">
+    <div data-page="index">
+      <section class="hero">
+        <div class="orb orb--hero" aria-hidden="true"></div>
+        <div class="container hero__content">
+          <h1>WEAR YOUR STORY.<br>BUILD YOUR BRAND.</h1>
+          <p class="hero__sub">Custom apparel and creative design solutions made to inspire, express, and make an
+            impact.</p>
+          <div class="row"><a class="btn" href="#/shop">Shop Apparel</a><a class="btn btn--outline"
+              href="#/logo-branding">Explore Logo Design</a></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container grid grid--2">
+          <div class="panel">
+            <div class="orb orb--corner" aria-hidden="true"></div>
+            <h3 class="panel__title">Custom Apparel</h3>
+            <p class="panel__text">Express yourself through custom apparel designed with creativity, purpose, and
+              individuality.</p><a class="btn panel__link" href="#/shop">Explore Apparel</a>
+          </div>
+          <div class="panel">
+            <div class="orb orb--corner" aria-hidden="true"></div>
+            <h3 class="panel__title">Logo & Branding</h3>
+            <p class="panel__text">Bring your business to life with custom logos and branding that make your vision
+              stand out.</p><a class="btn panel__link" href="#/logo-branding">Explore Design Services</a>
+          </div>
+        </div>
+      </section>
+      <section class="section section--light">
+        <div class="container">
+          <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:2rem">
+            <h2>Featured Products</h2><a class="btn btn--outline" href="#/shop">View All Products</a>
+          </div>
+          <div class="grid grid--products">
+            <article class="card" data-id="softstyle" data-name="Softstyle Tee" data-price="34.99" data-cat="Tees">
+              <div class="placeholder">[Placeholder: Softstyle Tee photo]</div>
+              <h3 class="card__title">Softstyle Tee</h3>
+              <div class="price">$34.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+            <article class="card" data-id="vintage" data-name="Vintage Washed Tee" data-price="39.99" data-cat="Tees">
+              <div class="placeholder">[Placeholder: Vintage Washed Tee photo]</div>
+              <h3 class="card__title">Vintage Washed Tee</h3>
+              <div class="price">$39.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+            <article class="card" data-id="heavy" data-name="Premium Heavyweight Tee" data-price="42.99"
+              data-cat="Tees">
+              <div class="placeholder">[Placeholder: Premium Heavyweight Tee photo]</div>
+              <h3 class="card__title">Premium Heavyweight Tee</h3>
+              <div class="price">$42.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+            <article class="card" data-id="hoodie" data-name="Hoodie" data-price="64.99" data-cat="Hoodies & Crewnecks">
+              <div class="placeholder">[Placeholder: Hoodie photo]</div>
+              <h3 class="card__title">Hoodie</h3>
+              <div class="price">$64.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+            <article class="card" data-id="crew" data-name="Crewneck" data-price="59.99" data-cat="Hoodies & Crewnecks">
+              <div class="placeholder">[Placeholder: Crewneck photo]</div>
+              <h3 class="card__title">Crewneck</h3>
+              <div class="price">$59.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container grid grid--2" style="align-items:center">
+          <div>
+            <h2>CREATIVITY WITH A PURPOSE.</h2>
+            <p class="lead">At Kade’s Creations, we’re all about bringing bold, faith-filled designs and custom
+              creations to life. Whether you’re looking for apparel that inspires or artwork that stands out, we’ve got
+              you covered. We believe in the power of creativity to inspire, encourage, and bring people together. Our
+              designs reflect faith, individuality, and the importance of making a meaningful impact.</p><a class="btn"
+              style="margin-top:1.5rem" href="#/about">Learn More About Us</a>
+          </div>
+          <div class="placeholder placeholder--wide">[Placeholder: Creative process / studio behind-the-scenes photo]
+          </div>
+        </div>
+      </section>
+      <section class="section section--accent">
+        <div class="container" style="max-width:900px">
+          <h2>YOUR VISION. YOUR DESIGN. YOUR STYLE.</h2>
+          <p class="lead" style="color:#dbeafe">Looking for something unique? We create custom apparel for individuals,
+            organizations, events, and communities. Bring your ideas to life with personalized designs made just for
+            you.</p><a class="btn" style="margin-top:1.5rem" href="#/custom-apparel">Start Your Custom Order</a>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h2 style="max-width:40rem">YOUR BRAND DESERVES TO STAND OUT.</h2>
+          <p class="lead">From your first logo to a complete brand identity, Kade’s Creations helps bring your business
+            vision to life through thoughtful, creative, and professional design.</p>
+          <div class="grid grid--3" style="margin:2rem 0">
+            <div class="placeholder">[Placeholder: Logo concepts]</div>
+            <div class="placeholder">[Placeholder: Typography board]</div>
+            <div class="placeholder">[Placeholder: Brand mockup]</div>
+          </div><a class="btn" href="#/logo-branding" data-scroll="packages">Explore Logo Packages</a>
+        </div>
+      </section>
+      <section class="section section--light">
+        <div class="container" style="max-width:900px">
+          <h2>DESIGNED TO INSPIRE. CREATED TO MAKE AN IMPACT.</h2>
+          <p class="lead">We believe in creating more than just apparel. Our designs reflect messages of hope,
+            encouragement, and faith, empowering today's youth to embrace their individuality and make a difference.</p>
+        </div>
+      </section>
+    </div>
+    <div data-page="shop" hidden>
+      <section class="section section--light" style="min-height:80vh">
+        <div class="container">
+          <h1 style="font-size:clamp(2.4rem,6vw,4.5rem)">Shop Apparel</h1>
+          <div class="row" style="margin:1.5rem 0;align-items:center" role="group" aria-label="Filters"><button
+              class="pill" data-filter="All" aria-pressed="true">All</button><button class="pill" data-filter="Tees"
+              aria-pressed="false">Tees</button><button class="pill" data-filter="Hoodies &amp; Crewnecks"
+              aria-pressed="false">Hoodies &amp; Crewnecks</button><label class="field field--inline"
+              style="margin-left:auto">Sort <select id="sort">
+                <option>Featured</option>
+                <option>Price: Low to High</option>
+                <option>Price: High to Low</option>
+              </select></label><label class="field field--inline"><span
+                style="position:absolute;left:-999px">Search</span><input id="search" type="search"
+                placeholder="Search products"></label></div>
+          <div class="grid grid--products" id="product-grid">
+            <article class="card" data-id="softstyle" data-name="Softstyle Tee" data-price="34.99" data-cat="Tees">
+              <div class="placeholder">[Placeholder: Softstyle Tee photo]</div>
+              <h3 class="card__title">Softstyle Tee</h3>
+              <div class="price">$34.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+            <article class="card" data-id="vintage" data-name="Vintage Washed Tee" data-price="39.99" data-cat="Tees">
+              <div class="placeholder">[Placeholder: Vintage Washed Tee photo]</div>
+              <h3 class="card__title">Vintage Washed Tee</h3>
+              <div class="price">$39.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+            <article class="card" data-id="heavy" data-name="Premium Heavyweight Tee" data-price="42.99"
+              data-cat="Tees">
+              <div class="placeholder">[Placeholder: Premium Heavyweight Tee photo]</div>
+              <h3 class="card__title">Premium Heavyweight Tee</h3>
+              <div class="price">$42.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+            <article class="card" data-id="hoodie" data-name="Hoodie" data-price="64.99" data-cat="Hoodies & Crewnecks">
+              <div class="placeholder">[Placeholder: Hoodie photo]</div>
+              <h3 class="card__title">Hoodie</h3>
+              <div class="price">$64.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+            <article class="card" data-id="crew" data-name="Crewneck" data-price="59.99" data-cat="Hoodies & Crewnecks">
+              <div class="placeholder">[Placeholder: Crewneck photo]</div>
+              <h3 class="card__title">Crewneck</h3>
+              <div class="price">$59.99</div>
+              <div class="card__swatches" aria-label="Color swatches (placeholder)"><i class="card__swatch"></i><i
+                  class="card__swatch"></i><i class="card__swatch"></i></div>
+              <div class="card__actions"><button class="btn btn--outline btn--small btn--grow" type="button"
+                  data-quick>Quick View</button><button class="btn btn--small btn--grow" type="button" data-add>Add to
+                  Cart</button></div>
+            </article>
+            <p class="empty-note" id="no-results" hidden>No products match your search. Try a different term or filter.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div data-page="custom-apparel" hidden>
+      <section class="section">
+        <div class="container grid grid--2">
+          <div>
+            <h1 style="font-size:clamp(2.4rem,6vw,4.5rem)">Custom Apparel</h1>
+            <p class="lead">Looking for something unique? We create custom apparel for individuals, events, and
+              organizations. Bring your ideas to life with personalized designs made just for you.</p>
+            <div style="margin-top:2rem">
+              <div class="placeholder placeholder--wide">[Placeholder: Custom apparel lifestyle photo]</div>
+            </div>
+          </div>
+          <div>
+            <form class="form" id="custom-form" novalidate><label class="field">Full Name *<input name="Full Name"
+                  type="text" required><span class="field__error" aria-live="polite"></span></label><label
+                class="field">Email *<input name="Email" type="email" required><span class="field__error"
+                  aria-live="polite"></span></label><label class="field">Phone (optional)<input name="Phone (optional)"
+                  type="tel"><span class="field__error" aria-live="polite"></span></label><label class="field">Apparel
+                Type *<select name="Apparel Type" required>
+                  <option value="">Select…</option>
+                  <option>Tee</option>
+                  <option>Hoodie</option>
+                  <option>Crewneck</option>
+                  <option>Other</option>
+                </select><span class="field__error" aria-live="polite"></span></label><label class="field">Quantity
+                *<input name="Quantity" type="number" required min="1"><span class="field__error"
+                  aria-live="polite"></span></label><label class="field">Preferred Sizes<input name="Preferred Sizes"
+                  type="text"><span class="field__error" aria-live="polite"></span></label><label
+                class="field field--full">Design Description *<textarea name="Design Description" rows="4"
+                  required></textarea><span class="field__error" aria-live="polite"></span></label><label
+                class="field">Preferred Colors<input name="Preferred Colors" type="text"><span class="field__error"
+                  aria-live="polite"></span></label><label class="field field--full">Artwork / References<div
+                  class="field__drop">[Placeholder: file dropzone]<input type="file" name="Artwork / References"
+                    multiple></div><span class="field__error" aria-live="polite"></span></label><label
+                class="field field--full">Additional Info<textarea name="Additional Info" rows="4"></textarea><span
+                  class="field__error" aria-live="polite"></span></label>
+              <div class="form__actions"><button class="btn btn--accent" type="submit">Submit Custom Order
+                  Request</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div data-page="logo-branding" hidden>
+      <section class="hero hero--short">
+        <div class="orb orb--hero" aria-hidden="true" style="opacity:.8"></div>
+        <div class="container hero__content">
+          <h1>YOUR VISION.<br>OUR CREATIVE EXPERTISE.</h1>
+          <p class="hero__sub">Professional logo design and branding services that help businesses build a recognizable,
+            meaningful, and memorable identity.</p><a class="btn" href="#packages">Choose Your Logo Package</a>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h2>Selected Work</h2>
+          <div class="grid grid--3" style="margin-top:1.5rem">
+            <div class="placeholder placeholder--wide">[Placeholder: Logo mockup 1]</div>
+            <div class="placeholder placeholder--wide">[Placeholder: Logo mockup 2]</div>
+            <div class="placeholder placeholder--wide">[Placeholder: Logo mockup 3]</div>
+          </div>
+        </div>
+      </section>
+      <section class="section section--light" id="packages">
+        <div class="container">
+          <h2 style="margin-bottom:2rem">Logo Packages</h2>
+          <div class="grid grid--3">
+            <div class="package">
+              <h3>Basic Logo Package</h3>
+              <div class="package__price">$150</div>
+              <ul class="package__list">
+                <li>1 primary logo concept</li>
+                <li>Typography sample board (when needed)</li>
+                <li>High-res JPEG & PNG files</li>
+                <li>Color palette suggestions</li>
+                <li>2 rounds of revisions ($15/additional round)</li>
+              </ul><a class="btn" href="#inquiry" data-package="Basic Logo Package — $150">Choose Basic</a>
+            </div>
+            <div class="package">
+              <h3>Standard Logo Package</h3>
+              <div class="package__price">$200</div>
+              <ul class="package__list">
+                <li>2 initial logo concepts</li>
+                <li>Typography sample boards (when needed)</li>
+                <li>High-res JPEG, PNG, & vector files</li>
+                <li>Color palette selections</li>
+                <li>Typography selection</li>
+                <li>3 rounds of revisions ($15/additional round)</li>
+              </ul><a class="btn" href="#inquiry" data-package="Standard Logo Package — $200">Choose Standard</a>
+            </div>
+            <div class="package package--featured"><span class="package__tag">Most Comprehensive</span>
+              <h3>Premium Logo Package</h3>
+              <div class="package__price">$300</div>
+              <ul class="package__list">
+                <li>3 initial logo concepts</li>
+                <li>High-res JPEG, PNG, & vector files</li>
+                <li>Color palette exploration with variations</li>
+                <li>Typography sample boards</li>
+                <li>Social media profile & cover designs</li>
+                <li>Brand style guide (color codes & font usage)</li>
+                <li>4 rounds of revisions ($15/additional round)</li>
+              </ul><a class="btn btn--accent" href="#inquiry" data-package="Premium Logo Package — $300">Choose
+                Premium</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="addons">
+        <div class="container">
+          <h2>Add-On Services</h2>
+          <p class="lead">Pricing varies by complexity.</p>
+          <div class="grid grid--3" style="margin:2rem 0">
+            <div class="card">
+              <h3 class="card__title">Additional Revision</h3>
+              <div class="price">$15 per round</div>
+              <p class="card__text">One more round of changes to your chosen concept.</p>
+            </div>
+            <div class="card">
+              <h3 class="card__title">Stationery Design</h3>
+              <div class="price">Starting at $80</div>
+              <p class="card__text">Business card & letterhead.</p>
+            </div>
+            <div class="card">
+              <h3 class="card__title">Social Media Kit</h3>
+              <div class="price">Starting at $60</div>
+              <p class="card__text">Branded assets for your social profiles.</p>
+            </div>
+            <div class="card">
+              <h3 class="card__title">Logo Animation</h3>
+              <div class="price">Starting at $100</div>
+              <p class="card__text">Bring your logo to life with motion.</p>
+            </div>
+            <div class="card">
+              <h3 class="card__title">Rush Order</h3>
+              <div class="price">20% of total project cost</div>
+              <p class="card__text">Prioritized scheduling for your project.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <h3>Payment Terms</h3>
+            <p class="card__text" style="margin-top:.5rem">50% deposit required before work begins. Remaining 50% due
+              upon completion and final approval. Prices are subject to change based on complexity. Custom packages are
+              available upon discussion.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section section--light">
+        <div class="container">
+          <h2 style="margin-bottom:2rem">Our Design Process</h2>
+          <ol class="steps">
+            <li class="steps__item">Submit a Project Inquiry</li>
+            <li class="steps__item">Select a Package</li>
+            <li class="steps__item">Creative Discovery and Design</li>
+            <li class="steps__item">Review Initial Concepts</li>
+            <li class="steps__item">Request Revisions</li>
+            <li class="steps__item">Approve and Receive Final Files</li>
+          </ol>
+        </div>
+      </section>
+      <section class="section" id="faq">
+        <div class="container" style="max-width:800px">
+          <h2 style="margin-bottom:1.5rem">Studio FAQ</h2>
+          <details class="faq__item">
+            <summary class="faq__question">Which file formats do I receive?</summary>
+            <p class="faq__answer">Basic includes high-res JPEG & PNG. Standard and Premium also include vector files.
+            </p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">How many revisions are included?</summary>
+            <p class="faq__answer">Basic: 2 rounds. Standard: 3 rounds. Premium: 4 rounds. Each additional round is $15.
+            </p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">How do deposits work?</summary>
+            <p class="faq__answer">50% is due before work begins; the remaining 50% is due upon completion and final
+              approval.</p>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__question">How long does a project take?</summary>
+            <p class="faq__answer">[Placeholder: timeline to be confirmed by Kade’s Creations.] Rush Order is available
+              for 20% of the total project cost.</p>
+          </details>
+        </div>
+      </section>
+      <section class="section section--light" id="inquiry">
+        <div class="container" style="max-width:860px">
+          <h2 style="margin-bottom:1.5rem">Start Your Branding Project</h2>
+          <div>
+            <form class="form" id="logo-form" novalidate><label class="field">Full Name *<input name="Full Name"
+                  type="text" required><span class="field__error" aria-live="polite"></span></label><label
+                class="field">Business / Organization Name *<input name="Business / Organization Name" type="text"
+                  required><span class="field__error" aria-live="polite"></span></label><label class="field">Email
+                *<input name="Email" type="email" required><span class="field__error"
+                  aria-live="polite"></span></label><label class="field">Phone (optional)<input name="Phone (optional)"
+                  type="tel"><span class="field__error" aria-live="polite"></span></label><label
+                class="field field--full">Selected Logo Package *<select name="Selected Logo Package" required>
+                  <option value="">Select…</option>
+                  <option>Basic Logo Package — $150</option>
+                  <option>Standard Logo Package — $200</option>
+                  <option>Premium Logo Package — $300</option>
+                </select><span class="field__error" aria-live="polite"></span></label><label
+                class="field field--full">Business Description *<textarea name="Business Description" rows="4"
+                  required></textarea><span class="field__error" aria-live="polite"></span></label><label
+                class="field field--full">Target Audience<textarea name="Target Audience" rows="4"></textarea><span
+                  class="field__error" aria-live="polite"></span></label><label class="field">Preferred Design
+                Style<input name="Preferred Design Style" type="text"><span class="field__error"
+                  aria-live="polite"></span></label><label class="field">Preferred Colors<input name="Preferred Colors"
+                  type="text"><span class="field__error" aria-live="polite"></span></label><label
+                class="field field--full">Reference / Existing Logo<div class="field__drop">[Placeholder: file
+                  dropzone]<input type="file" name="Reference / Existing Logo" multiple></div><span class="field__error"
+                  aria-live="polite"></span></label><label class="field field--full">Additional Details<textarea
+                  name="Additional Details" rows="4"></textarea><span class="field__error"
+                  aria-live="polite"></span></label>
+              <div class="form__actions"><button class="btn btn--accent" type="submit">Start My Branding
+                  Project</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div data-page="about" hidden>
+      <section class="section">
+        <div class="container grid grid--2" style="align-items:center">
+          <div>
+            <h1 style="font-size:clamp(2.4rem,6vw,4.5rem)">CREATIVITY WITH A PURPOSE.</h1>
+            <p class="lead">At Kade’s Creations, we’re all about bringing bold, faith-filled designs and custom
+              creations to life. Whether you’re looking for apparel that inspires or artwork that stands out, we’ve got
+              you covered.</p>
+          </div>
+          <div class="placeholder placeholder--wide">[Placeholder: Studio photo]</div>
+        </div>
+      </section>
+      <section class="section section--light">
+        <div class="container grid grid--3">
+          <div class="card">
+            <h3 class="card__title">Faith &amp; Individuality</h3>
+            <p class="card__text">We believe in the power of creativity to inspire, encourage, and bring people
+              together. Our designs reflect faith, individuality, and the importance of making a meaningful impact.</p>
+          </div>
+          <div class="card">
+            <h3 class="card__title">Apparel</h3>
+            <p class="card__text">Custom apparel for individuals, organizations, events, and communities — personalized
+              designs made just for you.</p>
+          </div>
+          <div class="card">
+            <h3 class="card__title">Branding</h3>
+            <p class="card__text">From your first logo to a complete brand identity, we bring your business vision to
+              life through thoughtful, creative, and professional design.</p>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container" style="max-width:900px">
+          <h2>DESIGNED TO INSPIRE. CREATED TO MAKE AN IMPACT.</h2>
+          <p class="lead">We believe in creating more than just apparel. Our designs reflect messages of hope,
+            encouragement, and faith, empowering today's youth to embrace their individuality and make a difference.</p>
+        </div>
+      </section>
+    </div>
+    <div data-page="contact" hidden>
+      <section class="section">
+        <div class="container grid grid--2">
+          <div>
+            <h1 style="font-size:clamp(2.4rem,6vw,4.5rem)">Contact</h1>
+            <p class="lead">Questions about apparel, logos, or something in between? Send a message.</p>
+            <p style="margin:1.5rem 0">hello@kadescreations.com [Placeholder]<br>Instagram @KadesCreations [Placeholder
+              link]</p>
+            <div class="grid grid--2"><a class="card card--link" href="#/custom-apparel">
+                <h3 class="card__title">Custom Apparel</h3><span>Start a custom order</span>
+              </a><a class="card card--link" href="#/logo-branding">
+                <h3 class="card__title">Logo &amp; Branding</h3><span>See packages</span>
+              </a></div>
+          </div>
+          <div>
+            <form class="form" id="contact-form" novalidate><label class="field">Name *<input name="Name" type="text"
+                  required><span class="field__error" aria-live="polite"></span></label><label class="field">Email
+                *<input name="Email" type="email" required><span class="field__error"
+                  aria-live="polite"></span></label><label class="field field--full">Subject *<input name="Subject"
+                  type="text" required><span class="field__error" aria-live="polite"></span></label><label
+                class="field field--full">Message *<textarea name="Message" rows="4" required></textarea><span
+                  class="field__error" aria-live="polite"></span></label>
+              <div class="form__actions"><button class="btn btn--accent" type="submit">Send Message</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">Kade’s Creations</div>
+          <p style="margin:.6rem 0">Custom Apparel. Creative Branding. Meaningful Design.</p>
+          <p>hello@kadescreations.com [Placeholder]<br>Phone [Placeholder]</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Quick Links</h4><a class="footer__link" href="#/index">Home</a><a
+            class="footer__link" href="#/about">About</a><a class="footer__link" href="#/contact">Contact</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Shop</h4><a class="footer__link" href="#/shop">All Apparel</a><a
+            class="footer__link" href="#/shop" data-cat="Tees">Tees</a><a class="footer__link" href="#/shop"
+            data-cat="Hoodies &amp; Crewnecks">Hoodies &amp; Crewnecks</a><a class="footer__link"
+            href="#/custom-apparel">Custom Apparel</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Logo Design</h4><a class="footer__link" href="#/logo-branding"
+            data-scroll="packages">Packages</a><a class="footer__link" href="#/logo-branding"
+            data-scroll="addons">Add-Ons</a><a class="footer__link" href="#/logo-branding" data-scroll="faq">FAQ</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Follow</h4><span class="footer__link">Instagram @KadesCreations [Placeholder
+            link]</span><span class="footer__link">Privacy Policy [Placeholder]</span><span class="footer__link">Terms
+            &amp; Conditions [Placeholder]</span><span class="footer__link">Shipping &amp; Returns [Placeholder]</span>
+        </div>
+      </div>
+      <p style="margin-top:2rem">© <span id="year"></span> Kade’s Creations. All rights reserved.</p>
+    </div>
+  </footer>
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping cart">
+    <div class="drawer__header">
+      <h3>Your Cart</h3><button class="header__icon-btn" data-close-cart aria-label="Close cart"><svg width="24"
+          height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 5l14 14M19 5 5 19" />
+        </svg></button>
+    </div>
+    <div class="drawer__items" id="cart-items"></div>
+    <div class="drawer__footer">
+      <div class="drawer__subtotal"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+      <div class="row"><button class="btn btn--outline btn--grow" data-close-cart
+          style="color:#fff;border-color:#fff">Continue Shopping</button><button class="btn btn--accent btn--grow"
+          id="checkout" data-checkout disabled>Proceed to Checkout</button></div>
+      <div class="confirm" id="checkout-note" hidden style="margin-top:1rem;background:#1a1a1a"><strong>Checkout handoff
+          — Frontend Preview</strong>
+        <p class="confirm__note" style="font-size:.9rem">No payment is taken. Connect a payment gateway to enable
+          checkout.</p><!-- TODO: Connect Stripe Checkout / payment gateway with the cart contents. -->
+      </div>
+    </div>
+  </aside>
+  <dialog class="quick-view" id="quick-view" aria-label="Product details"></dialog>
+  <script src="script.js"></script>
+</body>
+
+</html>
