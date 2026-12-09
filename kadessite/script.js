@@ -64,7 +64,7 @@
      const all = $$('.card[data-id]').filter((x,i,a)=>a.findIndex(y=>y.dataset.id===x.dataset.id)===i), c = all.find(x => x.dataset.id === id), d = c.dataset;
      const rel = all.filter(x => x.dataset.id !== id).slice(0, 3);
      qv.innerHTML = `<div class="quick-view__header"><h2 class="quick-view__title">${d.name}</h2><button class="header__icon-btn" data-close-quick aria-label="Close">✕</button></div>
-     <div class="grid grid--2" style="margin-top:1rem"><div class="placeholder">[Placeholder: Gallery — large product photo]</div>
+     <div class="grid grid--2" style="margin-top:1rem"><div class="placeholder placeholder--photo">${c.querySelector('img') ? `<img src="${c.querySelector('img').getAttribute('src')}" alt="${esc(d.name)}">` : '[Placeholder: Gallery — large product photo]'}</div>
      <div class="quick-view__details"><div class="price" style="font-size:1.6rem">${money(d.price)}</div><p class="card__text">[Placeholder: product description]</p>
      <label class="field">Size <select><option>[Placeholder: size options — editable]</option></select></label>
      <label class="field">Color <select><option>[Placeholder: color options — editable]</option></select></label>

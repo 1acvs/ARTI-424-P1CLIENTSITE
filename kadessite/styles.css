@@ -975,3 +975,11 @@ details[open] > .faq__question::after { transform: rotate(45deg) }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important }
 }
+
+
+/*shop card buttons */
+.placeholder--photo { padding: 0; border: 1px solid var(--line); background: #fff }
+.placeholder--photo > img { display: block; width: 100%; height: 100%; object-fit: cover }
+.card__actions { margin-top: auto; flex-wrap: nowrap }
+.card__actions .btn { white-space: nowrap; padding: .6rem .5rem; font-size: .92rem; min-width: 0 }
+.card__title { min-height: 2.6em }
