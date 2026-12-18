@@ -1071,3 +1071,61 @@ input, select, textarea, .section--light input, .section--light select, .section
 @media (min-width: 701px) { .orb--hero { width: min(55vw, 75vh, 900px) } }
 .grid--products { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) }
 #faq .container { max-width: 900px !important; }
+
+/* (replaces the blue orb) */
+.orb {
+  border-radius: 0; background: none; box-shadow: none; filter: none; opacity: 1;
+  animation: aurora-sway 16s ease-in-out infinite alternate;
+}
+.orb::before, .orb::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none }
+
+/* broad silky ribbon: teal -> periwinkle -> violet -> magenta (stretched ellipse so it flows, not circles) */
+.orb::before {
+  inset: -8% -14% -2% -6%;
+  background: conic-gradient(from 190deg, transparent 0 3%, #2dd4bf 11%, #93a4ff 25%, #a78bfa 40%, #d946ef 52%, transparent 68% 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent 28%, #000 60%, transparent 92%);
+          mask: radial-gradient(closest-side, transparent 28%, #000 60%, transparent 92%);
+  filter: blur(22px) saturate(1.2);
+  animation: aurora-spin 34s linear infinite;
+}
+
+.orb::after {
+  inset: 16% 2% -10% 24%;
+  background: conic-gradient(from 240deg, transparent 0 8%, #5eead4 16%, #dbe4ff 28%, #a78bfa 40%, transparent 54% 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent 52%, #000 70%, transparent 88%);
+          mask: radial-gradient(closest-side, transparent 52%, #000 70%, transparent 88%);
+  filter: blur(9px);
+  animation: aurora-spin 24s linear infinite reverse;
+}
+@keyframes aurora-spin { to { transform: rotate(360deg) } }
+@keyframes aurora-sway { to { transform: translate(-3%, 4%) scale(1.06) } }
+
+/* luminous periwinkle body + deep violet haze behind the ribbons */
+.orb--hero {
+  background:
+    radial-gradient(55% 40% at 58% 42%, rgba(147, 164, 255, .55), transparent 70%),
+    radial-gradient(closest-side, rgba(124, 92, 255, .40), rgba(76, 29, 149, .18) 58%, transparent 78%);
+}
+.orb--corner { background: radial-gradient(closest-side, rgba(147, 164, 255, .35), transparent 72%); opacity: .9 }
+
+/* keep pause / reduced-motion working for the new layers */
+.orb--paused::before, .orb--paused::after { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) { .orb::before, .orb::after { animation: none } }
+
+/* page glow: blue -> violet / teal to match */
+body::before {
+  background:
+    radial-gradient(45vmax 45vmax at 12% 8%, rgba(109, 40, 217, .42), transparent 60%),
+    radial-gradient(40vmax 40vmax at 92% 28%, rgba(79, 70, 229, .32), transparent 60%),
+    radial-gradient(50vmax 50vmax at 58% 100%, rgba(45, 212, 191, .16), transparent 60%),
+    var(--bg);
+}
+
+/* light sections: blue tint -> lavender / mint */
+.section--light {
+  background:
+    radial-gradient(60% 80% at 8% 0%, #ddd6fe 0, transparent 62%),
+    radial-gradient(50% 70% at 96% 35%, #c7d2fe 0, transparent 62%),
+    radial-gradient(55% 60% at 40% 100%, #bff3e6 0, transparent 62%),
+    var(--stone);
+}
