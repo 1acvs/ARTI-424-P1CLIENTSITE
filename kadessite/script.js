@@ -8,7 +8,7 @@
    /* ---------- Cart (saved in localStorage so it follows you between pages) ---------- */
    let cart = [];
    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-   const clean = a => Array.isArray(a) ? a.filter(c => c && c.id && isFinite(c.price) && c.q > 0).map(c => ({ id: String(c.id), name: String(c.name), price: +c.price, q: Math.min(99, Math.floor(c.q)) })) : [];
+   const clean = a => Array.isArray(a) ? a.filter(c => c && c.id && isFinite(c.price) && c.q > 0).map(c => ({ id: String(c.id), name: String(c.name), price: +c.price, q: Math.min(99, Math.floor(c.q)), size: c.size ? String(c.size) : '', color: c.color ? String(c.color) : '' })) : [];
    const live = Object.assign(document.createElement('div'), { className: 'sr-only', role: 'status' });
    document.body.append(live);
    const say = m => { live.textContent = ''; setTimeout(() => live.textContent = m, 50); };
@@ -48,16 +48,40 @@
      $('#checkout').disabled = !cart.length;
      $('#cart-items').innerHTML = cart.length ? cart.map(c => `
        <div class="cart-item"><div class="placeholder cart-item__thumb">img</div>
-       <div><strong>${esc(c.name)}</strong><div>${money(c.price)}</div>
-       <div class="qty"><button class="qty__btn" data-qty="${c.id}" data-d="-1" aria-label="Decrease quantity">−</button><span class="qty__value">${c.q}</span><button class="qty__btn" data-qty="${c.id}" data-d="1" aria-label="Increase quantity">+</button></div></div>
-       <button class="header__icon-btn" data-remove="${c.id}" aria-label="Remove ${esc(c.name)}">✕</button></div>`).join('')
+       <div><strong>${esc(c.name)}</strong>${c.size || c.color ? `<div class="cart-item__opts">${esc([c.size, c.color].filter(Boolean).join(' · '))}</div>` : ''}<div>${money(c.price)}</div>
+       <div class="qty"><button class="qty__btn" data-qty="${esc(c.id)}" data-d="-1" aria-label="Decrease quantity">−</button><span class="qty__value">${c.q}</span><button class="qty__btn" data-qty="${esc(c.id)}" data-d="1" aria-label="Increase quantity">+</button></div></div>
+       <button class="header__icon-btn" data-remove="${esc(c.id)}" aria-label="Remove ${esc(c.name)}">✕</button></div>`).join('')
        : '<p class="drawer__empty">Your cart is empty.</p>';
    }
-   function addItem(d, q = 1) {
-     const f = cart.find(c => c.id === d.id);
-     f ? f.q += q : cart.push({ id: d.id, name: d.name, price: +d.price, q });
-     save(); drawCart(); say(`${d.name} added to cart`); toggleCart(true);
-   }
+   function addItem(d, q = 1, v = {}) {
+  const id = [d.id, v.size, v.color].filter(Boolean).join('|'); // different size/color = separate cart line
+  const f = cart.find(c => c.id === id);
+  f ? f.q += q : cart.push({ id, name: d.name, price: +d.price, q, size: v.size || '', color: v.color || '' });
+  const opts = [v.size, v.color].filter(Boolean).join(', ');
+  save(); drawCart(); say(`${d.name}${opts ? ` (${opts})` : ''} added to cart`); toggleCart(true);
+}
+
+/* ---------- Product options (size + color) ---------- */
+const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+const SWATCH = { Black: '#111111', White: '#ffffff', Navy: '#1e2a4a', Gray: '#8a8f98', Red: '#c62828', Royal: '#2563eb', Forest: '#1f5d3a', Sand: '#d8c8a6' };
+const sizesOf = d => d.sizes ? d.sizes.split(',').map(x => x.trim()) : SIZES;
+const colorsOf = d => (d.colors || 'Black,White,Navy').split(',').map(x => x.trim()).filter(Boolean);
+const sizeOptions = (d, first = 'Size') => `<option value="">${first}</option>` + sizesOf(d).map(x => `<option>${esc(x)}</option>`).join('');
+const swatchesHTML = d => colorsOf(d).map((c, i) => `<button type="button" class="swatch" aria-pressed="${i === 0}" data-swatch="${esc(c)}" aria-label="${esc(c)}" title="${esc(c)}" style="--sw:${SWATCH[c] || '#999999'}"></button>`).join('');
+$$('.card[data-id] .card__options').forEach(o => {
+  const d = o.closest('.card').dataset;
+  o.innerHTML = `<div class="swatches" role="group" aria-label="Color">${swatchesHTML(d)}</div><select class="card__size" data-size-select aria-label="Size">${sizeOptions(d)}</select><p class="opt-error" role="alert" hidden>Choose a size.</p>`;
+});
+function readOptions(root) {
+  const sel = $('[data-size-select]', root);
+  if (!sel.value) { $('.opt-error', root).hidden = false; sel.setAttribute('aria-invalid', 'true'); sel.focus(); return null; }
+  return { size: sel.value, color: $('.swatch[aria-pressed=true]', root)?.dataset.swatch || '' };
+}
+document.addEventListener('change', e => {
+  if (!e.target.matches?.('[data-size-select]')) return;
+  e.target.setAttribute('aria-invalid', 'false');
+  const er = $('.opt-error', e.target.closest('.card, .quick-view__details')); if (er) er.hidden = true;
+});
    
    /* ---------- Quick view (product detail popup) ---------- */
    function openQuick(id) {
@@ -66,8 +90,8 @@
      qv.innerHTML = `<div class="quick-view__header"><h2 class="quick-view__title">${d.name}</h2><button class="header__icon-btn" data-close-quick aria-label="Close">✕</button></div>
      <div class="grid grid--2" style="margin-top:1rem"><div class="placeholder placeholder--photo">${c.querySelector('img') ? `<img src="${c.querySelector('img').getAttribute('src')}" alt="${esc(d.name)}">` : '[Placeholder: Gallery — large product photo]'}</div>
      <div class="quick-view__details"><div class="price" style="font-size:1.6rem">${money(d.price)}</div><p class="card__text">[Placeholder: product description]</p>
-     <label class="field">Size <select><option>[Placeholder: size options — editable]</option></select></label>
-     <label class="field">Color <select><option>[Placeholder: color options — editable]</option></select></label>
+    <label class="field">Size <select data-size-select>${sizeOptions(d, 'Select size')}</select></label>
+    <div class="field">Color: <span data-color-name>${esc(colorsOf(d)[0])}</span><div class="swatches" role="group" aria-label="Color">${swatchesHTML(d)}</div></div><p class="opt-error" role="alert" hidden>Choose a size.</p>
      <div class="qty" style="align-self:start"><button class="qty__btn" data-qq="-1" aria-label="Decrease">−</button><span class="qty__value" id="qq">1</span><button class="qty__btn" data-qq="1" aria-label="Increase">+</button></div>
      <button class="btn" data-add-quick="${id}">Add to Cart</button>
      <details class="faq__item"><summary class="faq__question">Size Guide</summary><p class="faq__answer">[Placeholder: size chart]</p></details>
@@ -110,13 +134,13 @@
    
    /* ---------- Click handling ---------- */
    document.addEventListener('click', e => {
-     const t = e.target.closest('[data-add],[data-quick],[data-quick-id],[data-add-quick],[data-qq],[data-close-quick],[data-open-cart],[data-close-cart],[data-menu],[data-qty],[data-remove],[data-checkout],[data-filter],[data-package]');
+     const t = e.target.closest('[data-add],[data-quick],[data-quick-id],[data-add-quick],[data-qq],[data-close-quick],[data-open-cart],[data-close-cart],[data-menu],[data-qty],[data-remove],[data-checkout],[data-filter],[data-package],[data-swatch],[data-unattach]');
      if (!t) return;
      const d = t.dataset;
-     if ('add' in d) addItem(t.closest('.card').dataset);
+    if ('add' in d) { const card = t.closest('.card'), v = readOptions(card); if (v) addItem(card.dataset, 1, v); }
      else if ('quick' in d) openQuick(t.closest('.card').dataset.id);
      else if (d.quickId) openQuick(d.quickId);
-     else if (d.addQuick) { const c = $$('.card[data-id]').find(x => x.dataset.id === d.addQuick); const q = +$('#qq').textContent; qv.close(); addItem(c.dataset, q); }
+else if (d.addQuick) { const v = readOptions(qv); if (!v) return; const c = $$('.card[data-id]').find(x => x.dataset.id === d.addQuick); const q = +$('#qq').textContent; qv.close(); addItem(c.dataset, q, v); }
      else if (d.qq) { const q = $('#qq'); q.textContent = Math.max(1, +q.textContent + +d.qq); }
      else if ('closeQuick' in d) qv.close();
      else if ('openCart' in d) toggleCart();
@@ -125,6 +149,8 @@
      else if (d.qty) { const c = cart.find(x => x.id === d.qty); c.q = Math.min(99, Math.max(1, c.q + +d.d)); save(); drawCart(); $(`[data-qty="${d.qty}"][data-d="${d.d}"]`)?.focus(); }
      else if (d.remove) { cart = cart.filter(x => x.id !== d.remove); save(); drawCart(); ($('[data-remove]') || $('[data-close-cart]')).focus(); }
      else if ('checkout' in d) $('#checkout-note').hidden = false;
+     else if ('swatch' in d) { $$('.swatch', t.parentElement).forEach(b => b.setAttribute('aria-pressed', b === t)); const n = t.closest('.quick-view__details')?.querySelector('[data-color-name]'); if (n) n.textContent = d.swatch; }
+else if ('unattach' in d) { const input = $('.attach__input', t.closest('.attach')); attached.get(input).splice(+d.unattach, 1); drawFiles(input); say('File removed'); input.focus(); }
      else if (d.filter) setCat(d.filter);
      else if (d.package) { const s = $('[name="Selected Logo Package"]'); if (s) { s.value = d.package; mark(); } } // link itself scrolls to #inquiry
    });
@@ -223,9 +249,26 @@
        const er = i.closest('.field')?.querySelector('.field__error'); if (er) er.textContent = '';
      }
    });
-   document.addEventListener('change', e => { // show chosen file names in the dropzone
-     const f = e.target; if (f.type !== 'file') return;
-     const box = f.closest('.field__drop'); let o = $('.field__files', box);
-     if (!o) { o = document.createElement('p'); o.className = 'field__files'; box.append(o); }
-     o.textContent = [...f.files].map(x => x.name).join(', ');
-   });
+   /* ---------- File attach (Additional Info / Additional Details) ---------- */
+const MAX_FILES = 10, MAX_MB = 10;
+const attached = new WeakMap();
+const fmtSize = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+function drawFiles(input) {
+  const files = attached.get(input) || [], dt = new DataTransfer();
+  files.forEach(f => dt.items.add(f));
+  input.files = dt.files;
+  $('.attach__list', input.closest('.attach')).innerHTML = files.map((f, i) => `<li class="attach__item"><span class="attach__name">${esc(f.name)}</span><span class="attach__size">${fmtSize(f.size)}</span><button class="attach__remove" type="button" data-unattach="${i}" aria-label="Remove ${esc(f.name)}">✕</button></li>`).join('');
+}
+document.addEventListener('change', e => {
+  const input = e.target; if (!input.matches?.('.attach__input')) return;
+  const files = attached.get(input) || [], problems = [];
+  for (const f of input.files) {
+    if (files.some(x => x.name === f.name && x.size === f.size && x.lastModified === f.lastModified)) continue;
+    if (f.size > MAX_MB * 1048576) problems.push(`${f.name} is over ${MAX_MB} MB.`);
+    else if (files.length >= MAX_FILES) { problems.push(`You can attach up to ${MAX_FILES} files.`); break; }
+    else files.push(f);
+  }
+  attached.set(input, files); drawFiles(input);
+  $('.attach__msg', input.closest('.attach')).textContent = problems.join(' ');
+  say(`${files.length} file${files.length === 1 ? '' : 's'} attached`);
+});
